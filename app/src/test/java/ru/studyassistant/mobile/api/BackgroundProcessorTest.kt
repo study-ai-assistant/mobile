@@ -51,6 +51,17 @@ class BackgroundProcessorTest {
         } }
         assertEquals(3, paths.size)
     }
+    @Test fun longWordFallsBackForDecodedLength() {
+        val paths = mutableListOf<String>()
+        server({ paths += it; when (it) {
+            "/api/v1/materials/process" -> 413 to """{"detail":"Текст Word превышает лимит символов этого маршрута."}"""
+            "/api/v1/jobs/materials" -> 202 to job("QUEUED")
+            else -> 200 to job("SUCCEEDED", """, "result":"Файл обработан"""")
+        } }) { api -> runBlocking {
+            assertEquals("Файл обработан", BackgroundProcessor(api) {}.process("", "Лекция.docx", byteArrayOf(1), ProcessingMode.SHORT_SUMMARY) {})
+        } }
+        assertEquals(3, paths.size)
+    }
     @Test fun fileSizeRejectionNeverCreatesJob() {
         var calls = 0
         server({ calls++; 413 to """{"detail":"Размер файла превышает максимальный лимит в 10 МБ."}""" }) { api ->

@@ -15,8 +15,8 @@ internal fun validateFileSize(size: Long?) {
 }
 
 internal fun validateFileName(name: String) {
-    if (!(name.endsWith(".txt", true) || name.endsWith(".pdf", true)) || name.any { it == '"' || it == '\r' || it == '\n' }) {
-        throw ApiException("Выберите файл в формате TXT или PDF.")
+    if (!(name.endsWith(".txt", true) || name.endsWith(".pdf", true) || name.endsWith(".doc", true) || name.endsWith(".docx", true)) || name.any { it == '"' || it == '\r' || it == '\n' }) {
+        throw ApiException("Выберите файл в формате TXT, PDF, DOC или DOCX.")
     }
 }
 
@@ -41,7 +41,7 @@ internal fun readMaterialFile(resolver: ContentResolver, uri: Uri): MaterialFile
         if (sizeColumn >= 0 && !cursor.isNull(sizeColumn)) validateFileSize(cursor.getLong(sizeColumn))
         val column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
         if (column >= 0) cursor.getString(column) else null
-    } ?: throw ApiException("Не удалось определить имя файла. Выберите другой TXT или PDF-файл.")
+    } ?: throw ApiException("Не удалось определить имя файла. Выберите другой TXT, PDF, DOC или DOCX-файл.")
     validateFileName(name)
     val bytes = resolver.openInputStream(uri)?.use(::readMaterialBytes)
         ?: throw ApiException("Не удалось открыть файл. Выберите его снова.")

@@ -119,7 +119,7 @@ fun StudyApp(flow: StudyFlow, serverAddress: String? = null, onSaveServer: (Stri
                     Box(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(top = 32.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
                     MaterialContent(state, flow::editMaterial,
-                        { filePicker.launch(arrayOf("text/plain", "application/pdf")) }, flow::clearFile,
+                        { filePicker.launch(arrayOf("text/plain", "application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")) }, flow::clearFile,
                         { request(false, modes = true) }, { showConnectionTools = !showConnectionTools })
                         }
                     }

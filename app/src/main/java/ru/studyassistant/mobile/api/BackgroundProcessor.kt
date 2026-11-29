@@ -24,7 +24,8 @@ class BackgroundProcessor(private val api: StudyApi,
                 val detail = try { JSONObject(e.problem ?: "{}").optString("detail") } catch (_: Exception) { "" }
                 if (e.status != 413 || detail !in setOf(
                         "Текст в файле превышает максимальную длину в 10000 символов.",
-                        "Максимальная длина текста — 10000 символов.")) throw e
+                        "Максимальная длина текста — 10000 символов.",
+                        "Текст Word превышает лимит символов этого маршрута.")) throw e
             }
         }
         report(LongProgress())

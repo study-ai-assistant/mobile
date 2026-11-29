@@ -10,6 +10,13 @@ import org.junit.Test
 import ru.studyassistant.mobile.api.ApiException
 
 class MaterialFileTest {
+    @Test fun acceptsWordAndRejectsUnsupportedOrInjectedNames() {
+        listOf("lecture.doc", "lecture.DOCX", "lecture.txt", "lecture.pdf").forEach(::validateFileName)
+        listOf("lecture.docm", "lecture.dox", "lecture.docx.exe", "bad\".docx", "bad\n.docx").forEach { name ->
+            assertThrows(ApiException::class.java) { validateFileName(name) }
+        }
+    }
+
     @Test fun boundsReadingAndPreservesOriginalEncoding() {
         val cp1251 = "Учебный материал".toByteArray(charset("windows-1251"))
         assertArrayEquals(cp1251, readMaterialBytes(ByteArrayInputStream(cp1251)))
