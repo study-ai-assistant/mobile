@@ -16,6 +16,7 @@
 
 | Что | Где |
 |---|---|
+| Готовый APK (релиз 1.0) | [GitHub Releases](https://github.com/study-ai-assistant/mobile/releases/latest) |
 | Сервер (backend) | [study-ai-assistant/backend](https://github.com/study-ai-assistant/backend) |
 | Доска задач (Project) | [Sprints](https://github.com/orgs/study-ai-assistant/projects/1) |
 | Wiki mobile (архитектура, сборка, дизайн) | [Wiki](https://github.com/study-ai-assistant/mobile/wiki) |
@@ -31,7 +32,13 @@ TXT/PDF и ввод текста до 24 000 символов; пять режи
 
 [Все возможности, ограничения и архитектура](docs/CURRENT_APP.md) · [Документация](docs/DOCUMENTATION_INDEX.md) · [Чек-лист телефонов](docs/PHONE_CHECKLIST.md).
 
-**Релизный APK пока не опубликован (проверено 23.11.2026).** После выполнения #70 добавить сюда прямую ссылку на подписанный APK 1.0. Доступные публикации: [GitHub Releases](https://github.com/study-ai-assistant/mobile/releases). До этого можно собрать debug APK по инструкции ниже; он не заменяет финальный релиз.
+**Готовый подписанный APK (Android 8.0 / API 26+):** скачать `app-release.apk` можно на странице [последнего релиза (GitHub Releases)](https://github.com/study-ai-assistant/mobile/releases/latest) (все публикации: [Releases](https://github.com/study-ai-assistant/mobile/releases)).
+
+## Скриншоты
+
+| Загрузка материала | Выбор режима | Обработка | Результат | Сохранение |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/input.png" alt="Загрузка материала" width="180"> | <img src="docs/screenshots/modes.png" alt="Выбор режима" width="180"> | <img src="docs/screenshots/processing.png" alt="Обработка" width="180"> | <img src="docs/screenshots/result.png" alt="Результат" width="180"> | <img src="docs/screenshots/save-success.png" alt="Сохранение" width="180"> |
 
 ## Быстрый старт
 
@@ -104,13 +111,13 @@ mobile/
 ## Установка на Android и подключение к серверу
 
 ### Установка APK
-1. Откройте раздел **Releases** этого репозитория и скачайте файл `.apk` из последнего релиза (версия `1.0`).
+1. Откройте страницу [последнего релиза (GitHub Releases)](https://github.com/study-ai-assistant/mobile/releases/latest) и скачайте файл `app-release.apk` (версия `1.0`).
 2. Откройте скачанный файл на Android-устройстве (требуется Android 8.0 / API 26 и выше).
 3. Если система запросит разрешение, включите **«Установка неизвестных приложений»** для браузера или файлового менеджера, затем нажмите **«Установить»**.
 
 ### Подключение к серверу
 1. Запустите **AI Study Assistant** и на стартовом экране откройте настройку адреса сервера.
-2. Введите URL запущенного бэкенд-сервера команды (например, `https://<домен-сервера>` или локальный адрес `http://<IP-сервера>:8080`, если используется тестовый сервер в локальной сети).
+2. Введите URL запущенного бэкенд-сервера команды: в релизной сборке (`app-release.apk`) разрешён только `https://` (например, `https://<домен-сервера>`), а локальный `http://` (например, `http://10.0.2.2:8080` или `http://<IP-сервера>:8080`) поддерживается только в `debug`-сборке.
 3. Нажмите **«Проверить связь с сервером»** и дождитесь подтверждения подключения. На Android 17+ при первом подключении к локальной сети разрешите доступ к устройствам поблизости и повторите проверку.
 4. После успешной проверки введите текст или прикрепите файл (`.txt` / `.pdf`), выберите режим обработки и получите результат.
 
