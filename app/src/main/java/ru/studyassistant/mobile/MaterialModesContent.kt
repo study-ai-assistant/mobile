@@ -6,10 +6,12 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
@@ -51,7 +53,7 @@ fun MaterialContent(state: StudyState, onText: (String) -> Unit, onPickFile: () 
                         }
                     }
                 }
-            } else Text(if (state.loadingFile) "Пожалуйста, подождите." else "Введите текст или загрузите файл (только .txt и .pdf).", style = MaterialTheme.typography.bodySmall)
+            } else Text(if (state.loadingFile) "Пожалуйста, подождите." else "Введите текст или загрузите файл (.txt, .pdf, .doc и .docx).", style = MaterialTheme.typography.bodySmall)
         }
     }
     val length = state.material.codePointCount(0, state.material.length)
@@ -59,14 +61,20 @@ fun MaterialContent(state: StudyState, onText: (String) -> Unit, onPickFile: () 
     Box(Modifier.fillMaxWidth()) {
         Surface(color = PrimarySurface, shape = MaterialTheme.shapes.large) {
             Column {
-                TextField(value = state.material, onValueChange = onText,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 168.dp).semantics { contentDescription = "Учебный текст" },
-                    placeholder = { Text("Введите текст материала…", style = MaterialTheme.typography.bodySmall) },
-                    enabled = !state.busy && state.fileName == null, textStyle = MaterialTheme.typography.bodySmall,
-                    colors = TextFieldDefaults.colors(focusedContainerColor = PrimarySurface, unfocusedContainerColor = PrimarySurface,
-                        disabledContainerColor = PrimarySurface, focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
-                        unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent, disabledIndicatorColor = androidx.compose.ui.graphics.Color.Transparent),
-                    minLines = 7, maxLines = 10)
+                BasicTextField(value = state.material, onValueChange = onText,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 168.dp)
+                        .padding(16.dp).semantics { contentDescription = "Учебный текст" },
+                    enabled = !state.busy && state.fileName == null,
+                    textStyle = MaterialTheme.typography.bodySmall.copy(color = TextPrimary),
+                    cursorBrush = SolidColor(Primary), minLines = 7, maxLines = 10,
+                    decorationBox = { innerTextField ->
+                        // Подсказка и ввод используют одну точку отсчёта и метрики строки.
+                        Box(contentAlignment = Alignment.TopStart) {
+                            if (state.material.isEmpty()) Text("Введите текст материала…",
+                                style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                            innerTextField()
+                        }
+                    })
                 Text("$length/24000", Modifier.fillMaxWidth().padding(end = 12.dp, bottom = 10.dp),
                     style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.End,
                     color = if (validation != null) ErrorText else TextPrimary)

@@ -104,6 +104,8 @@ class StudyApi(
                 // 2. Поле file
                 val contentType = when {
                     fileName.endsWith(".pdf", ignoreCase = true) -> "application/pdf"
+                    fileName.endsWith(".docx", ignoreCase = true) -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    fileName.endsWith(".doc", ignoreCase = true) -> "application/msword"
                     else -> "text/plain; charset=utf-8"
                 }
 
